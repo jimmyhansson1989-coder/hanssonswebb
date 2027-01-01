@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="sv" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hanssons Webb – Moderna hemsidor för företag och privatpersoner</title>
+    <!-- Laddar Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Laddar Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind konfiguration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtil bakgrundsgrid för djup */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Mjuk ljusglöd i hero-sektionen */
+        .hero-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(59, 130, 246, 0.10) 35%, transparent 70%);
+        }
+        /* Smidig hover-effekt för kort */
+        .card-glow:hover {
+            box-shadow: 0 0 30px -5px rgba(16, 185, 129, 0.12);
+        }
+        /* Mjuk pilrotation för FAQ */
+        details[open] summary svg.faq-chevron {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
+
+    <!-- 1. Header / Navigering -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logotyp: Hanssons Webb -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-blue-500 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                        </svg>
+                    </div>
+                    <span class="font-display text-xl font-extrabold tracking-tight text-white">
+                        Hanssons <span class="text-emerald-400">Webb</span>
+                    </span>
+                </a>
+
+                <!-- Desktop-länkar -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#tjanster" class="hover:text-emerald-400 transition-colors">Tjänster</a>
+                    <a href="#sa-gar-det-till" class="hover:text-emerald-400 transition-colors">Process</a>
+                    <a href="#paket" class="hover:text-emerald-400 transition-colors">Paket &amp; Priser</a>
+                    <a href="#faq" class="hover:text-emerald-400 transition-colors">FAQ</a>
+                    <a href="#om" class="hover:text-emerald-400 transition-colors">Om</a>
+                </nav>
+
+                <!-- CTA-knapp & Mobilmenyknapp -->
+                <div class="flex items-center gap-4">
+                    <a href="#kontakt" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-slate-950 bg-emerald-400 rounded-xl hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/30">
+                        Begär offert
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Öppna meny" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilmeny -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#tjanster" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400 transition-colors">Tjänster</a>
+                <a href="#sa-gar-det-till" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400 transition-colors">Så går det till</a>
+                <a href="#paket" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400 transition-colors">Paket &amp; Priser</a>
+                <a href="#faq" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400 transition-colors">Vanliga frågor</a>
+                <a href="#om" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-emerald-400 transition-colors">Om &amp; Kontakt</a>
+                <a href="#kontakt" class="block mt-4 text-center px-4 py-3.5 rounded-xl text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-colors">Begär offert</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero-sektion -->
+        <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-48 lg:pb-32 overflow-hidden bg-grid-pattern">
+            <div class="absolute inset-0 hero-glow pointer-events-none"></div>
+
+            <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs sm:text-sm font-medium text-emerald-400 mb-8 shadow-inner">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Öppen för nya uppdrag – företag &amp; privatpersoner
+                </div>
+
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+                    Moderna hemsidor för <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-blue-400">företag och privatpersoner</span>
+                </h1>
+
+                <p class="max-w-2xl mx-auto text-lg sm:text-xl text-slate-400 leading-relaxed mb-10">
+                    Hanssons Webb (<span class="text-slate-200 font-medium">hanssonswebb.se</span>) hjälper dig från första idé och design till färdig lansering – enkelt, snabbt och med tydliga priser.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#paket" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/25 hover:-translate-y-0.5">
+                        Se paket &amp; priser
+                    </a>
+                    <a href="#kontakt" class="w-full sm:w-auto px-8 py-4 rounded-xl text-base font-semibold text-white bg-slate-900 border border-slate-700 hover:border-slate-500 hover:bg-slate-800 transition-all hover:-translate-y-0.5">
+                        Ta kontakt
+                    </a>
+                </div>
+
+                <!-- Snabba fördelar -->
+                <div class="mt-14 pt-8 border-t border-slate-800/80 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm text-slate-400">
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span>100% Mobilanpassat</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span>Du äger din kod</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span>Personlig kontakt</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        <span>Tydliga paketpriser</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tjänster -->
+        <section id="tjanster" class="py-20 sm:py-24 bg-slate-900/50 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Tjänster</h2>
+                    <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Vad vi kan hjälpa dig med</p>
+                    <p class="text-slate-400">Oavsett om du behöver en helt ny hemsida eller vill ge din nuvarande ett lyft skräddarsyr vi lösningen efter dig.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Tjänst 1 -->
+                    <div class="group card-glow bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Företagshemsidor</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Tydliga och förtroendeingivande webbplatser som presenterar dina tjänster, stärker varumärket och gör det lätt för kunder att höra av sig.
+                        </p>
+                    </div>
+
+                    <!-- Tjänst 2 -->
+                    <div class="group card-glow bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Personliga sidor &amp; portfolios</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Stilrena CV-sidor, portfolios för kreatörer, bröllops- och inbjudningssidor samt webbplatser för föreningar och egna projekt.
+                        </p>
+                    </div>
+
+                    <!-- Tjänst 3 -->
+                    <div class="group card-glow bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-emerald-500/50 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Redesign &amp; buggfix</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Har du en befintlig sida som känns föråldrad eller strular? Vi fräschar upp designen, åtgärdar fel och får allt att flyta på.
+                        </p>
+                    </div>
+
+                    <!-- Tjänst 4 -->
+                    <div class="group card-glow bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 hover:border-blue-500/50 transition-all duration-300 hover:-translate-y-1">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Mobilanpassning &amp; snabbhet</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Varje sida byggs för att se skarp ut på mobil, surfplatta och dator samt ladda blixtsnabbt för både besökare och Google.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Så går det till -->
+        <section id="sa-gar-det-till" class="py-20 sm:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Processen</h2>
+                    <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Så går det till</p>
+                    <p class="text-slate-400">Fyra enkla steg från första kontakt till en färdig och lanserad hemsida.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Steg 1 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-emerald-500/20">
+                            1
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Kontakt &amp; idé</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Du hör av dig och berättar kort om vad du vill skapa. Vi stämmer av mål, stil och omfattning.
+                        </p>
+                    </div>
+
+                    <!-- Steg 2 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-400 to-cyan-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-teal-500/20">
+                            2
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Designförslag</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Vi tar fram ett modernt utkast med färger, typografi och struktur som du får tycka till om.
+                        </p>
+                    </div>
+
+                    <!-- Steg 3 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-blue-500/20">
+                            3
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Bygge &amp; justeringar</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Hemsidan byggs färdig för mobil och dator. Vi finslipar texter och detaljer tills allt sitter.
+                        </p>
+                    </div>
+
+                    <!-- Steg 4 -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-7">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 text-slate-950 font-display font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/20">
+                            4
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-white mb-2">Lansering</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            När du är helt nöjd lägger vi ut sidan live och ser till att allt fungerar som det ska.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Paket & Priser -->
+        <section id="paket" class="py-20 sm:py-28 bg-slate-900/50 border-y border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Paket &amp; Priser</h2>
+                    <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Tydliga priser utan överraskningar</p>
+                    <p class="text-slate-400">Välj nivån som passar dina behov bäst. Klicka på ett paket för att skicka en förfrågan direkt.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <!-- Paket 1: Bas -->
+                    <div class="flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-8 hover:border-slate-600 transition-all">
+                        <div class="mb-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-medium mb-4">Enkel start</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-2">Bas</h3>
+                            <p class="text-slate-400 text-sm">Enkel startsida / landningssida för dig som vill synas snabbt och proffsigt.</p>
+                        </div>
+                        <div class="mb-8 pb-8 border-b border-slate-800">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-sm text-slate-400 font-medium">från</span>
+                                <span class="font-display text-4xl font-extrabold text-white">2 490 kr</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">exkl. moms</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Enkel startsida / landningssida</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Mobilvänlig design</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Kontaktformulär</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Grundläggande publicering</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>1–2 korrekturrundor</span>
+                            </li>
+                        </ul>
+                        <button type="button" onclick="selectPackage('Bas', 'Privatperson')" class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
+                            Välj Bas
+                        </button>
+                    </div>
+
+                    <!-- Paket 2: Standard (Populärast) -->
+                    <div class="relative flex flex-col bg-slate-900 border-2 border-emerald-400 rounded-2xl p-8 shadow-2xl shadow-emerald-500/10 lg:-translate-y-2">
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-bold uppercase tracking-wider shadow-lg">
+                            Populärast
+                        </div>
+                        <div class="mb-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-medium mb-4">För småföretag</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-2">Standard</h3>
+                            <p class="text-slate-400 text-sm">Komplett hemsida med flera sektioner eller undersidor och tydlig struktur.</p>
+                        </div>
+                        <div class="mb-8 pb-8 border-b border-slate-800">
+                            <div class="flex items-baseline gap-1.5">
+                                <span class="text-sm text-emerald-400/90 font-medium">från</span>
+                                <span class="font-display text-4xl font-extrabold text-white">5 490 kr</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1.5">exkl. moms</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-200">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Flera sektioner eller undersidor</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Tydligare struktur &amp; navigering</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Enklare SEO-grund</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Hjälp med domänkoppling</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Mobilanpassning &amp; kontaktformulär</span>
+                            </li>
+                        </ul>
+                        <button type="button" onclick="selectPackage('Standard', 'Företag')" class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/20">
+                            Välj Standard
+                        </button>
+                    </div>
+
+                    <!-- Paket 3: Skräddarsydd -->
+                    <div class="flex flex-col bg-slate-900 border border-slate-800 rounded-2xl p-8 hover:border-slate-600 transition-all">
+                        <div class="mb-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-medium mb-4">Unika lösningar</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-2">Skräddarsydd</h3>
+                            <p class="text-slate-400 text-sm">Anpassad design, specialfunktioner eller större innehållsflytt efter dina mål.</p>
+                        </div>
+                        <div class="mb-8 pb-8 border-b border-slate-800">
+                            <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">Enligt offert</div>
+                            <p class="text-xs text-slate-400 mt-1.5">Baseras på projektets omfattning</p>
+                        </div>
+                        <ul class="space-y-4 mb-8 flex-1 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Anpassad design &amp; unik struktur</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Specialfunktioner &amp; integrationer</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Större innehållsflytt eller redesign</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-blue-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Löpande support vid behov</span>
+                            </li>
+                        </ul>
+                        <button type="button" onclick="selectPackage('Skräddarsydd', 'Företag')" class="w-full py-3.5 px-6 rounded-xl text-sm font-semibold text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors">
+                            Välj Skräddarsydd
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Notis om moms och domänkostnad -->
+                <div class="mt-10 max-w-3xl mx-auto text-center">
+                    <p class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs sm:text-sm text-slate-400">
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Alla priser anges <strong class="text-slate-200">exkl. moms</strong>. Domännamn och eventuella externa tjänster (t.ex. webbhotell eller e-postpaket) betalas separat av kunden.</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Vanliga frågor (FAQ) -->
+        <section id="faq" class="py-20 sm:py-24">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Vanliga frågor</h2>
+                    <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Bra att veta innan vi startar</p>
+                </div>
+
+                <div class="space-y-4">
+                    <details class="group bg-slate-900 border border-slate-800 rounded-2xl p-6 open:border-emerald-500/40 transition-colors">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-white text-base sm:text-lg">
+                            <span>Äger jag min hemsida och domän när den är klar?</span>
+                            <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                            Ja. Domänen registreras i ditt eget namn och du får full tillgång till filerna när projektet är färdigt och betalt – inga inlåsningar i dyra abonnemang.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-900 border border-slate-800 rounded-2xl p-6 open:border-emerald-500/40 transition-colors">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-white text-base sm:text-lg">
+                            <span>Hur lång tid tar det att få en hemsida klar?</span>
+                            <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                            En enklare sida i paket Bas kan ofta stå klar inom en vecka efter att vi har allt material. Större sidor tar vanligtvis 2–3 veckor beroende på omfattning.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-900 border border-slate-800 rounded-2xl p-6 open:border-emerald-500/40 transition-colors">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-white text-base sm:text-lg">
+                            <span>Behöver jag kunna något tekniskt själv?</span>
+                            <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                            Inte alls. Vi förklarar allt på vanlig svenska och hjälper dig steg för steg med domän, publicering och kontaktformulär.
+                        </p>
+                    </details>
+
+                    <details class="group bg-slate-900 border border-slate-800 rounded-2xl p-6 open:border-emerald-500/40 transition-colors">
+                        <summary class="flex items-center justify-between cursor-pointer list-none font-display font-bold text-white text-base sm:text-lg">
+                            <span>Kan jag få hjälp med ändringar senare?</span>
+                            <svg class="faq-chevron w-5 h-5 text-emerald-400 shrink-0 ml-4 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </summary>
+                        <p class="mt-4 text-sm text-slate-400 leading-relaxed">
+                            Självklart! Hör bara av dig när du vill uppdatera texter, byta bilder eller lägga till nya sektioner så ordnar vi det enligt överenskommelse.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Om & Direktkontakt -->
+        <section id="om" class="py-16 sm:py-20 bg-slate-900/50 border-t border-slate-800/80">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-emerald-400 to-blue-500 flex items-center justify-center shrink-0 shadow-xl shadow-emerald-500/15">
+                        <span class="font-display text-3xl sm:text-4xl font-extrabold text-slate-950">HW</span>
+                    </div>
+                    <div class="text-center md:text-left flex-1">
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">Om Hanssons Webb</h2>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            Hanssons Webb drivs med fokus på enkla, snabba och snygga hemsidor utan krångliga mellanhänder. Du har alltid direktkontakt med den som bygger din sida – perfekt för dig som driver småföretag, förening eller vill lansera ett personligt projekt.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-4">
+                            <a href="mailto:kontakt@hanssonswebb.se" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-slate-950 border border-slate-700 hover:border-emerald-400 text-emerald-400 font-semibold text-sm transition-colors break-all">
+                                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                                kontakt@hanssonswebb.se
+                            </a>
+                            <span class="inline-flex items-center gap-2 px-4 py-3 text-sm text-slate-400">
+                                <svg class="w-5 h-5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                                </svg>
+                                hanssonswebb.se
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Kontaktformulär -->
+        <section id="kontakt" class="py-20 sm:py-28">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-sm font-semibold uppercase tracking-wider text-emerald-400 mb-3">Kontakt</h2>
+                    <p class="font-display text-3xl sm:text-4xl font-bold text-white mb-4">Redo att komma igång?</p>
+                    <p class="text-slate-400">Fyll i formuläret nedan eller mejla oss direkt på <a href="mailto:kontakt@hanssonswebb.se" class="text-emerald-400 hover:underline font-medium">kontakt@hanssonswebb.se</a>.</p>
+                </div>
+
+                <!-- Interaktivt kontaktformulär -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-300 mb-2">Namn *</label>
+                                <input type="text" id="name" name="name" required placeholder="Ditt namn"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-300 mb-2">E-post *</label>
+                                <input type="email" id="email" name="email" required placeholder="namn@exempel.se"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="customer-type" class="block text-sm font-medium text-slate-300 mb-2">Typ av kund</label>
+                                <select id="customer-type" name="customer-type"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all">
+                                    <option value="Företag">Företag</option>
+                                    <option value="Privatperson">Privatperson</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="package" class="block text-sm font-medium text-slate-300 mb-2">Valt paket</label>
+                                <select id="package" name="package"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all">
+                                    <option value="Osäker / Vill ha råd">Osäker / Vill ha råd</option>
+                                    <option value="Bas">Bas (från 2 490 kr exkl. moms)</option>
+                                    <option value="Standard">Standard (från 5 490 kr exkl. moms)</option>
+                                    <option value="Skräddarsydd">Skräddarsydd (Enligt offert)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-300 mb-2">Meddelande *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Berätta kort om ditt projekt, önskemål eller frågor..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-transparent transition-all resize-y"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2">
+                            <p class="text-xs text-slate-500">Demoformulär – för att skicka riktigt mejl kan du klicka på e-postadressen ovan.</p>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition-all shadow-lg shadow-emerald-500/20">
+                                <span>Skicka förfrågan</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+                <p>&copy; 2027 Hanssons Webb · hanssonswebb.se</p>
+                <a href="mailto:kontakt@hanssonswebb.se" class="inline-flex items-center gap-2 text-slate-300 hover:text-emerald-400 transition-colors">
+                    <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    kontakt@hanssonswebb.se
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bekräftelse-toast -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 max-w-sm w-full px-4 sm:px-0">
+        <div class="bg-slate-900 border border-emerald-500/60 rounded-2xl p-4 shadow-2xl shadow-emerald-500/20 flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div class="flex-1">
+                <h4 class="text-sm font-bold text-white">Tack! Ditt meddelande är registrerat.</h4>
+                <p id="toast-message" class="text-xs text-slate-300 mt-1">Vi återkommer så snart som möjligt.</p>
+            </div>
+            <button id="toast-close" aria-label="Stäng notis" class="text-slate-400 hover:text-white transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript för interaktivitet -->
+    <script>
+        // Mobilmeny
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', !isHidden);
+            menuIconClose.classList.toggle('hidden', isHidden);
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            });
+        });
+
+        // Förifyll paket och kundtyp i formuläret och scrolla dit
+        function selectPackage(packageName, customerType) {
+            const packageSelect = document.getElementById('package');
+            const customerTypeSelect = document.getElementById('customer-type');
+            const contactSection = document.getElementById('kontakt');
+            const messageInput = document.getElementById('message');
+
+            if (packageSelect) packageSelect.value = packageName;
+            if (customerTypeSelect && customerType) customerTypeSelect.value = customerType;
+
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            setTimeout(() => {
+                messageInput.focus();
+            }, 600);
+        }
+
+        // Toast & formulärhantering
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        const toastClose = document.getElementById('toast-close');
+        let toastTimeout;
+
+        function showToast(text) {
+            toastMessage.textContent = text;
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 5500);
+        }
+
+        function hideToast() {
+            toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            toast.classList.remove('translate-y-0', 'opacity-100');
+        }
+
+        toastClose.addEventListener('click', hideToast);
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const selectedPackage = document.getElementById('package').value;
+            const customerType = document.getElementById('customer-type').value;
+
+            showToast(`Tack ${name}! Ditt meddelande (${customerType}, paket: ${selectedPackage}) är registrerat.`);
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
