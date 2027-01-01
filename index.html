@@ -678,15 +678,7 @@
 
         toastClose.addEventListener('click', hideToast);
 
-        contactForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const selectedPackage = document.getElementById('package').value;
-            const customerType = document.getElementById('customer-type').value;
-
-            showToast(`Tack ${name}! Ditt meddelande (${customerType}, paket: ${selectedPackage}) är registrerat.`);
-            contactForm.reset();
-        });
+        
     </script>
 </body>
 </html>
